@@ -58,7 +58,7 @@ export function proxy(request: NextRequest) {
   const ua = request.headers.get('user-agent') || '';
   if (isLegacyBrowser(ua)) {
     const kioskUrl = new URL('/kiosk', request.url);
-    return NextResponse.redirect(kioskUrl);
+    return NextResponse.rewrite(kioskUrl);
   }
 
   return NextResponse.next();
