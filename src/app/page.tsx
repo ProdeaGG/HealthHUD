@@ -95,11 +95,31 @@ export default function Dashboard() {
   }, [router]);
 
   if (loading) {
-    return <div className="bg-gray-900 min-h-screen flex items-center justify-center text-white text-2xl">Loading HealthHUD...</div>;
+    return (
+      <div
+        className="bg-gray-900 min-h-screen flex flex-col items-center justify-center text-white text-2xl gap-3"
+        style={{ backgroundColor: '#111827', color: '#ffffff', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: 'Arial, sans-serif' }}
+      >
+        <div>Loading HealthHUD...</div>
+        <a href="/kiosk" style={{ fontSize: '13px', color: '#93c5fd', marginTop: '12px', textDecoration: 'underline' }}>
+          Using a Fire Tablet or older browser? Open Kiosk Display
+        </a>
+      </div>
+    );
   }
 
   if (!data) {
-    return <div className="bg-gray-900 min-h-screen flex items-center justify-center text-white text-2xl">Error loading data.</div>;
+    return (
+      <div
+        className="bg-gray-900 min-h-screen flex flex-col items-center justify-center text-white text-2xl gap-3"
+        style={{ backgroundColor: '#111827', color: '#ffffff', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: 'Arial, sans-serif' }}
+      >
+        <div>Error loading data.</div>
+        <a href="/kiosk" style={{ fontSize: '13px', color: '#93c5fd', marginTop: '12px', textDecoration: 'underline' }}>
+          Try Kiosk Display
+        </a>
+      </div>
+    );
   }
 
   const handleOpenGoalModal = () => {

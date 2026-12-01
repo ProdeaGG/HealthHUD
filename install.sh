@@ -1,22 +1,21 @@
 #!/bin/bash
 set -e
 
-VERSION="v1.11.4"
+VERSION="v1.11.5"
 
 echo "====================================================="
 echo "  HealthHUD Installer & Updater - $VERSION"
 echo "====================================================="
 echo ""
 echo "📋 Patch Notes ($VERSION):"
-echo "  • SLEEP 7D AVERAGE LINE ZERO-HEIGHT FIX:"
-echo "    - Fixed CSS layout offset where the 'AVG: X.X HRS' pill badge inside the"
-echo "      average line container gave the div a ~25px height, pushing its top"
-echo "      border (border-t-2) 25px higher than the true percentage coordinate."
-echo "    - Made the average line container zero-height (h-0) with an absolutely"
-echo "      positioned badge so the dashed line bisects the bars at the exact"
-echo "      mathematical 7D average height."
-echo "    - Filtered 7D sleep average calculation to only count days with recorded"
-echo "      sleep (> 0 hrs) so unlogged days do not skew the average."
+echo "  • AMAZON FIRE TABLET & KIOSK MODE FIX (/kiosk):"
+echo "    - Added dedicated server-rendered /kiosk route built with classic CSS"
+echo "      and ES5 auto-refresh (zero Tailwind v4 oklch/@layer or Chrome 111+ JS"
+echo "      requirements) so Fire OS 5/6/7/8 tablets, Fully Kiosk Browser, and"
+echo "      older wall tablets render all 4 quadrants reliably 24/7."
+echo "    - Added automatic legacy browser detection (Chrome < 111, Safari < 16.4,"
+echo "      Firefox < 111) to redirect root / to /kiosk automatically."
+echo "    - Added dark fallback styling on the loading screen to eliminate white flashes."
 echo "====================================================="
 echo ""
 
