@@ -1,0 +1,21 @@
+{
+  "version": "v1.11.10",
+  "headline": "Terminal-Style Discord Patch Notes",
+  "highlights": [
+    {
+      "icon": "🤖",
+      "title": "ASCII Update Cards",
+      "detail": "Discord deploy pings now render compact terminal-style banners & status bars"
+    },
+    {
+      "icon": "📋",
+      "title": "Rich Patch Notes",
+      "detail": "Emoji bullet highlights & release summaries bundled into every build"
+    },
+    {
+      "icon": "🔔",
+      "title": "Live Format Preview",
+      "detail": "Send Test Ping now previews the exact release card layout in Discord"
+    }
+  ]
+}

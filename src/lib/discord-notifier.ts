@@ -1,6 +1,19 @@
 import fs from 'fs';
 import path from 'path';
 import pkg from '../../package.json';
+import releaseNotesData from '../../release-notes.json';
+
+type ReleaseHighlight = {
+  icon: string;
+  title: string;
+  detail: string;
+};
+
+type ReleaseNotes = {
+  version?: string;
+  headline?: string;
+  highlights?: ReleaseHighlight[];
+};
 
 export type DiscordBotConfig = {
   enabled: boolean;
@@ -147,6 +160,62 @@ async function postDiscordEmbed(
   }
 }
 
+function buildAsciiBox(text: string): string {
+  const clean = text.trim();
+  const minInner = 34;
+  const innerWidth = Math.max(minInner, clean.length + 2);
+  const totalPad = innerWidth - clean.length;
+  const leftPad = Math.floor(totalPad / 2);
+  const rightPad = totalPad - leftPad;
+  const top = `╔${'═'.repeat(innerWidth)}╗`;
+  const mid = `║${' '.repeat(leftPad)}${clean}${' '.repeat(rightPad)}║`;
+  const bot = `╚${'═'.repeat(innerWidth)}╝`;
+  return `\`\`\`text\n${top}\n${mid}\n${bot}\n\`\`\``;
+}
+
+function buildTerminalPatchDescription(opts: {
+  bannerText: string;
+  build: BuildInfo;
+  isTest?: boolean;
+}): string {
+  const notes = releaseNotesData as ReleaseNotes;
+  const highlights = Array.isArray(notes?.highlights) ? notes.highlights.slice(0, 5) : [];
+  const headline = notes?.headline || opts.build.buildMessage || 'Fresh HealthHUD Build Deployed';
+
+  const statusParts: string[] = [
+    opts.isTest ? '`MODE` 🧪 Test Ping' : '`STATUS` 🟢 Online',
+    `\`VER\` \`${opts.build.version}\``,
+  ];
+  if (opts.build.buildSha) {
+    statusParts.push(`\`SHA\` \`${opts.build.buildSha}\``);
+  }
+
+  const lines: string[] = [
+    buildAsciiBox(opts.bannerText),
+    `⚡ **${headline}**`,
+    statusParts.join('  •  '),
+    '`────────────────────────────────────`',
+  ];
+
+  if (highlights.length > 0) {
+    lines.push('📋 **Patch Notes**');
+    for (const item of highlights) {
+      const icon = item.icon || '▸';
+      lines.push(`▸ ${icon} **${item.title}** — ${item.detail}`);
+    }
+  } else if (opts.build.buildMessage) {
+    lines.push('📋 **Commit Summary**');
+    lines.push(`▸ 🛠️ ${opts.build.buildMessage}`);
+  }
+
+  if (opts.isTest) {
+    lines.push('`────────────────────────────────────`');
+    lines.push('✅ *Bot connected! Future Watchtower deploys will post automatically.*');
+  }
+
+  return lines.join('\n');
+}
+
 export async function sendTestDiscordPing(
   overrideToken?: string,
   overrideChannelId?: string
@@ -156,21 +225,17 @@ export async function sendTestDiscordPing(
   const token = (overrideToken || config.botToken || '').trim();
   const channelId = (overrideChannelId || config.channelId || '').trim();
 
-  const fields: Array<{ name: string; value: string; inline?: boolean }> = [
-    { name: 'Live Version', value: `\`${build.version}\``, inline: true },
-    { name: 'Status', value: 'Online & Watching', inline: true },
-  ];
-  if (build.buildSha) {
-    fields.push({ name: 'Build Commit', value: `\`${build.buildSha}\``, inline: true });
-  }
+  const description = buildTerminalPatchDescription({
+    bannerText: `HEALTHHUD TEST :: ${build.version}`,
+    build,
+    isTest: true,
+  });
 
   const result = await postDiscordEmbed(token, channelId, {
-    title: 'HealthHUD Bot Connected',
-    description:
-      'Your custom Discord bot is linked to HealthHUD! You will automatically get a ping in this channel whenever Watchtower deploys a new build.',
+    title: '🔔 HealthHUD Update Bot — Connection Verified',
+    description,
     color: 0x60a5fa,
-    fields,
-    footer: { text: 'HealthHUD Auto-Update Notifier • Test Ping' },
+    footer: { text: `HealthHUD Auto-Update Bot • Test Ping (${build.version})` },
     timestamp: new Date().toISOString(),
   });
 
@@ -197,29 +262,24 @@ export async function checkAndAnnounceVersionUpdate(): Promise<void> {
     return;
   }
 
-  const prevLabel = config.lastAnnouncedVersion || 'Initial Setup';
-  const title =
-    config.lastAnnouncedVersion && config.lastAnnouncedVersion !== build.version
-      ? `HealthHUD Updated: ${config.lastAnnouncedVersion} -> ${build.version}`
-      : `HealthHUD Deployed (${build.version})`;
+  const hasPrev = Boolean(config.lastAnnouncedVersion && config.lastAnnouncedVersion !== build.version);
+  const bannerText = hasPrev
+    ? `HEALTHHUD :: ${config.lastAnnouncedVersion} -> ${build.version}`
+    : `HEALTHHUD DEPLOY :: ${build.version}`;
 
-  const fields: Array<{ name: string; value: string; inline?: boolean }> = [
-    { name: 'Previous', value: `\`${prevLabel}\``, inline: true },
-    { name: 'Live Version', value: `\`${build.version}\``, inline: true },
-    { name: 'Status', value: 'Online & Ready', inline: true },
-  ];
-  if (build.buildSha) {
-    fields.push({ name: 'Commit', value: `\`${build.buildSha}\``, inline: true });
-  }
+  const description = buildTerminalPatchDescription({
+    bannerText,
+    build,
+    isTest: false,
+  });
 
   const result = await postDiscordEmbed(config.botToken, config.channelId, {
-    title,
-    description:
-      build.buildMessage ||
-      'A new HealthHUD container image has started up and is live on your server.',
+    title: hasPrev
+      ? `🚀 HealthHUD Auto-Updated (${config.lastAnnouncedVersion} → ${build.version})`
+      : `🚀 HealthHUD Live (${build.version})`,
+    description,
     color: 0x4ade80,
-    fields,
-    footer: { text: 'HealthHUD Auto-Update Notifier' },
+    footer: { text: 'HealthHUD Auto-Update Bot • Powered by Watchtower + GHCR' },
     timestamp: new Date().toISOString(),
   });
 
