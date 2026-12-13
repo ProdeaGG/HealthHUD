@@ -348,14 +348,16 @@ function renderHudInner(data: any): string {
             <div class="q-title q-title-lg">Thicc Boy Measurements</div>
           </div>
 
-          <div class="meas-table">
-            <div class="meas-hdr">
-              <div class="meas-hdr-cell"></div>
-              <div class="meas-hdr-cell">Current</div>
-              <div class="meas-hdr-cell">Goal</div>
-              <div class="meas-hdr-cell">to Goal</div>
+          <div class="meas-body">
+            <div class="meas-table">
+              <div class="meas-hdr">
+                <div class="meas-hdr-cell"></div>
+                <div class="meas-hdr-cell">Current</div>
+                <div class="meas-hdr-cell">Goal</div>
+                <div class="meas-hdr-cell">to Goal</div>
+              </div>
+              ${measRowsHtml}
             </div>
-            ${measRowsHtml}
           </div>
         </div>
       </div>
@@ -369,7 +371,7 @@ function renderHudInner(data: any): string {
       </div>
       <div class="status-right">
         <span class="live-dot"></span>
-        <span>Kiosk Updated ${esc(updatedNow)}</span>
+        <span>Kiosk v1.11.7 &bull; Updated ${esc(updatedNow)}</span>
         <span class="status-sep">|</span>
         <a href="/?full=1" class="status-link" onclick="event.stopPropagation();">Interactive HUD</a>
       </div>
@@ -489,19 +491,19 @@ function renderFullHtml(innerHtml: string): string {
     /* VITALS */
     .vitals-top { text-align: center; }
     .hero-weight {
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.5px;
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .spark-wrap {
       width: 100%;
-      padding: 2px 6px 0 6px;
+      padding: 1px 6px 0 6px;
     }
     .spark-svg {
       width: 100%;
-      height: 28px;
+      height: 24px;
       display: block;
       overflow: visible;
     }
@@ -526,8 +528,8 @@ function renderFullHtml(innerHtml: string): string {
     .trend-muted { color: rgba(255, 255, 255, 0.75); font-style: italic; }
     .avg-wt {
       font-size: 11px;
-      font-weight: 600;
-      color: #ffedd5;
+      font-weight: 700;
+      color: #fff7ed;
     }
 
     .vessels-wrap {
@@ -539,7 +541,7 @@ function renderFullHtml(innerHtml: string): string {
       -webkit-justify-content: space-around;
       justify-content: space-around;
       border-top: 1px solid rgba(154, 52, 18, 0.3);
-      padding: 5px 4px 2px 4px;
+      padding: 4px 4px 1px 4px;
     }
     .vessel-col {
       -webkit-flex: 1 1 0%;
@@ -548,8 +550,8 @@ function renderFullHtml(innerHtml: string): string {
     }
     .vessel-circle {
       position: relative;
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       margin: 0 auto;
       border-radius: 50%;
       overflow: hidden;
@@ -609,42 +611,52 @@ function renderFullHtml(innerHtml: string): string {
       display: flex;
       -webkit-flex-direction: row;
       flex-direction: row;
-      border-top: 1px solid rgba(154, 52, 18, 0.3);
+      border-top: 1px solid rgba(154, 52, 18, 0.38);
       padding-top: 5px;
+      padding-bottom: 2px;
       text-align: center;
     }
     .step-tile {
       -webkit-flex: 1 1 0%;
       flex: 1 1 0%;
-      padding: 0 3px;
+      padding: 0 4px;
     }
     .step-tile-mid {
-      border-left: 1px solid rgba(154, 52, 18, 0.4);
-      border-right: 1px solid rgba(154, 52, 18, 0.4);
+      border-left: 1px solid rgba(154, 52, 18, 0.45);
+      border-right: 1px solid rgba(154, 52, 18, 0.45);
     }
     .step-label {
-      font-size: 8px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      color: #fed7aa;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      margin-bottom: 1px;
     }
     .step-num {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.15;
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.08;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
     .step-unit {
-      font-size: 9px;
-      font-weight: 400;
-      opacity: 0.85;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.92;
       margin-left: 2px;
     }
     .step-delta {
-      font-size: 8.5px;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-top: 1px;
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 3px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background-color: rgba(0, 0, 0, 0.35);
+      text-shadow: none;
     }
     .delta-pos { color: #86efac; }
     .delta-neg { color: #fecaca; }
@@ -652,7 +664,7 @@ function renderFullHtml(innerHtml: string): string {
     /* CONSISTENCY */
     .cons-top { text-align: center; padding-top: 2px; }
     .cons-line {
-      font-size: 16px;
+      font-size: 17px;
       letter-spacing: 0.5px;
       margin-top: 6px;
       font-weight: 600;
@@ -673,7 +685,7 @@ function renderFullHtml(innerHtml: string): string {
       text-align: center;
     }
     .str-bar {
-      height: 11px;
+      height: 12px;
       border-radius: 3px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
       margin-bottom: 4px;
@@ -681,9 +693,9 @@ function renderFullHtml(innerHtml: string): string {
     .str-done { background-color: #4ade80; }
     .str-miss { background-color: #ef4444; }
     .str-day {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      opacity: 0.92;
+      opacity: 0.95;
     }
     .cardio-row {
       display: -webkit-box;
@@ -692,25 +704,33 @@ function renderFullHtml(innerHtml: string): string {
       -webkit-flex-direction: row;
       flex-direction: row;
       text-align: center;
+      border-top: 1px solid rgba(51, 51, 51, 0.25);
+      padding-top: 8px;
       padding-bottom: 4px;
     }
     .cardio-tile {
       -webkit-flex: 1 1 0%;
       flex: 1 1 0%;
+      padding: 0 4px;
     }
     .cardio-mid {
-      border-left: 1px solid rgba(51, 51, 51, 0.35);
-      border-right: 1px solid rgba(51, 51, 51, 0.35);
+      border-left: 1px solid rgba(51, 51, 51, 0.38);
+      border-right: 1px solid rgba(51, 51, 51, 0.38);
     }
     .cardio-label {
-      font-size: 10px;
-      opacity: 0.92;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       margin-bottom: 4px;
     }
     .cardio-num {
-      font-size: 30px;
-      font-weight: 800;
+      font-size: 36px;
+      font-weight: 900;
       line-height: 1;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
     }
 
     /* SLEEP */
@@ -870,9 +890,27 @@ function renderFullHtml(innerHtml: string): string {
 
     /* MEASUREMENTS */
     .meas-top { text-align: center; }
-    .meas-table {
+    .meas-body {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-align-items: center;
+      align-items: center;
       width: 100%;
-      padding: 0 6px;
+    }
+    .meas-table {
+      width: 96%;
+      max-width: 560px;
+      margin: 0 auto;
     }
     .meas-hdr {
       display: -webkit-box;
@@ -880,23 +918,26 @@ function renderFullHtml(innerHtml: string): string {
       display: flex;
       -webkit-flex-direction: row;
       flex-direction: row;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       text-align: center;
     }
     .meas-hdr-cell {
       -webkit-flex: 1 1 0%;
       flex: 1 1 0%;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #dbeafe;
+      color: #eff6ff;
     }
     .meas-card {
       border: 2px solid #000000;
       background-color: #75a3ed;
-      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
-      margin-bottom: 8px;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.32);
+      margin-bottom: 10px;
+    }
+    .meas-card:last-child {
+      margin-bottom: 0;
     }
     .meas-row {
       display: -webkit-box;
@@ -908,10 +949,10 @@ function renderFullHtml(innerHtml: string): string {
     .meas-cell {
       -webkit-flex: 1 1 0%;
       flex: 1 1 0%;
-      padding: 6px 4px;
+      padding: 8px 6px;
       text-align: center;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 900;
       color: #ffffff;
     }
     .meas-border {
@@ -919,7 +960,7 @@ function renderFullHtml(innerHtml: string): string {
     }
     .meas-track {
       width: 100%;
-      height: 8px;
+      height: 10px;
       background-color: #1e3a8a;
       border-top: 2px solid #000000;
       overflow: hidden;
@@ -970,34 +1011,48 @@ function renderFullHtml(innerHtml: string): string {
       .quad { padding: 14px 20px 10px 20px; }
       .q-title { font-size: 20px; }
       .q-title-lg { font-size: 24px; }
-      .hero-weight { font-size: 52px; }
-      .spark-svg { height: 36px; }
-      .vessel-circle { width: 30px; height: 30px; }
-      .step-num { font-size: 22px; }
-      .step-label, .step-delta { font-size: 10px; }
-      .cons-line { font-size: 20px; margin-top: 8px; }
-      .cardio-num { font-size: 38px; }
+      .hero-weight { font-size: 48px; }
+      .spark-svg { height: 32px; }
+      .vessel-circle { width: 28px; height: 28px; }
+      .step-label { font-size: 12.5px; }
+      .step-num { font-size: 28px; }
+      .step-unit { font-size: 14px; }
+      .step-delta { font-size: 12px; padding: 2px 6px; }
+      .cons-line { font-size: 21px; margin-top: 8px; }
+      .cardio-label { font-size: 15px; }
+      .cardio-num { font-size: 46px; }
       .sleep-hero { font-size: 48px; }
       .sleep-chart-box { height: 135px; }
-      .meas-cell { padding: 9px 6px; font-size: 18px; }
-      .meas-track { height: 10px; }
+      .meas-hdr-cell { font-size: 15px; }
+      .meas-cell { padding: 11px 8px; font-size: 23px; }
+      .meas-card { margin-bottom: 12px; }
+      .meas-track { height: 12px; }
     }
 
-    /* Compact Fire 7 (1024x600) screens */
+    /* Compact Fire 7 / DPR-scaled Fire HD (<= 620px CSS height) */
     @media (max-height: 620px) {
-      .quad { padding: 7px 10px 5px 10px; }
+      .quad { padding: 6px 10px 5px 10px; }
       .q-title { font-size: 15px; }
-      .q-title-lg { font-size: 17px; }
-      .hero-weight { font-size: 32px; }
-      .spark-svg { height: 24px; }
-      .vessel-circle { width: 22px; height: 22px; }
-      .step-num { font-size: 16px; }
-      .cons-line { font-size: 14px; margin-top: 4px; }
-      .cardio-num { font-size: 26px; }
+      .q-title-lg { font-size: 18px; }
+      .hero-weight { font-size: 30px; }
+      .spark-svg { height: 20px; }
+      .vessels-wrap { padding: 3px 4px 1px 4px; }
+      .vessel-circle { width: 20px; height: 20px; }
+      .vessel-day { font-size: 9.5px; }
+      .step-label { font-size: 10px; }
+      .step-num { font-size: 20px; }
+      .step-unit { font-size: 11px; }
+      .step-delta { font-size: 9.5px; padding: 1px 4px; }
+      .cons-line { font-size: 15px; margin-top: 4px; }
+      .cardio-row { padding-top: 6px; }
+      .cardio-label { font-size: 12px; }
+      .cardio-num { font-size: 32px; }
       .sleep-hero { font-size: 32px; }
       .sleep-chart-box { height: 82px; }
-      .meas-cell { padding: 5px 4px; font-size: 14px; }
-      .meas-card { margin-bottom: 6px; }
+      .meas-hdr-cell { font-size: 12px; }
+      .meas-cell { padding: 7px 4px; font-size: 17px; }
+      .meas-card { margin-bottom: 7px; }
+      .meas-track { height: 9px; }
     }
   </style>
 </head>

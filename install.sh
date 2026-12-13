@@ -1,19 +1,20 @@
 #!/bin/bash
 set -e
 
-VERSION="v1.11.6"
+VERSION="v1.11.7"
 
 echo "====================================================="
 echo "  HealthHUD Installer & Updater - $VERSION"
 echo "====================================================="
 echo ""
 echo "📋 Patch Notes ($VERSION):"
-echo "  • GITHUB ACTIONS + GHCR + WATCHTOWER AUTO-UPDATES:"
-echo "    - Added .github/workflows/docker-publish.yml to automatically build and"
-echo "      publish ghcr.io/prodeagg/healthhud:latest on every push to main."
-echo "    - Updated docker-compose.yml with ghcr.io image & Watchtower enable label."
-echo "    - Updated installer to pull pre-built images from GHCR (with local build"
-echo "      fallback) so Watchtower can automatically detect and apply future updates."
+echo "  • KIOSK DISPLAY READABILITY & CENTERING (/kiosk only):"
+echo "    - Scaled up Vitals bottom steps labels, numbers, and high-contrast"
+echo "      vs-last-week delta pills for small tablet screens."
+echo "    - Scaled up Consistency Tracker bottom Cardio labels and counters."
+echo "    - Vertically & horizontally centered the Thicc Boy Measurements table"
+echo "      with larger, bolder typography and taller progress bars."
+echo "    - Added live version stamp (v1.11.7) to the Kiosk status strip."
 echo "====================================================="
 echo ""
 
