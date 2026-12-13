@@ -63,6 +63,44 @@ export default function Dashboard() {
 
   const [syncingWithings, setSyncingWithings] = useState(false);
 
+  // Discord Bot Update Alerts State
+  const [discordConfig, setDiscordConfig] = useState<{
+    enabled: boolean;
+    hasToken: boolean;
+    tokenPreview: string;
+    channelId: string;
+    currentVersion: string;
+    buildSha: string;
+    lastAlertAt: string | null;
+    lastAlertStatus: string | null;
+  }>({
+    enabled: false,
+    hasToken: false,
+    tokenPreview: '',
+    channelId: '',
+    currentVersion: '',
+    buildSha: '',
+    lastAlertAt: null,
+    lastAlertStatus: null,
+  });
+  const [discordTokenInput, setDiscordTokenInput] = useState('');
+  const [discordChannelInput, setDiscordChannelInput] = useState('');
+  const [discordBusy, setDiscordBusy] = useState(false);
+  const [discordFeedback, setDiscordFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    if (!showGlobalSettingsModal) return;
+    fetch('/api/discord')
+      .then((r) => r.json())
+      .then((cfg) => {
+        if (cfg && !cfg.error) {
+          setDiscordConfig(cfg);
+          setDiscordChannelInput(cfg.channelId || '');
+        }
+      })
+      .catch(() => {});
+  }, [showGlobalSettingsModal]);
+
   useEffect(() => {
     document.title = "Your HealthHUD";
     async function loadData() {
@@ -1004,6 +1042,135 @@ export default function Dashboard() {
                               />
                               <span className="text-xs text-gray-400">steps / day</span>
                           </div>
+                      </div>
+
+                      {/* Section 2.8: Discord Bot Update Alerts */}
+                      <div className="bg-gray-900 p-4 rounded border border-indigo-700/60 shadow-inner">
+                          <div className="flex items-center justify-between mb-2">
+                              <h3 className="text-xl font-semibold text-indigo-300">Discord Bot Update Alerts</h3>
+                              {discordConfig.currentVersion && (
+                                  <span className="text-[11px] font-mono bg-black/50 border border-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded">
+                                      Live: {discordConfig.currentVersion}{discordConfig.buildSha ? ` (${discordConfig.buildSha})` : ''}
+                                  </span>
+                              )}
+                          </div>
+                          <p className="text-sm text-gray-400 mb-3">
+                              Connect your own custom Discord Bot so your channel gets pinged automatically whenever Watchtower deploys a new HealthHUD build. Stored locally in <code className="text-indigo-200">/data/discord-bot.json</code> (never pushed to GitHub).
+                          </p>
+
+                          <label className="flex items-center space-x-3 cursor-pointer mb-3">
+                              <input
+                                  type="checkbox"
+                                  className="w-5 h-5 text-indigo-500 rounded focus:ring-indigo-500 border-gray-600 bg-gray-700"
+                                  checked={discordConfig.enabled}
+                                  onChange={(e) => setDiscordConfig({ ...discordConfig, enabled: e.target.checked })}
+                              />
+                              <span className="text-gray-200 text-sm font-medium">Notify Discord automatically when HealthHUD updates</span>
+                          </label>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                              <div>
+                                  <label className="block text-xs font-semibold text-gray-300 mb-1">
+                                      Bot Token {discordConfig.hasToken && <span className="text-green-400 font-normal">(Saved: {discordConfig.tokenPreview})</span>}
+                                  </label>
+                                  <input
+                                      type="password"
+                                      value={discordTokenInput}
+                                      onChange={(e) => setDiscordTokenInput(e.target.value)}
+                                      placeholder={discordConfig.hasToken ? 'Leave blank to keep saved token' : 'Paste Bot Token from Discord Dev Portal'}
+                                      className="w-full bg-black/50 border border-gray-600 p-2.5 rounded text-white text-sm outline-none focus:border-indigo-400 font-mono"
+                                  />
+                              </div>
+                              <div>
+                                  <label className="block text-xs font-semibold text-gray-300 mb-1">Target Channel ID</label>
+                                  <input
+                                      type="text"
+                                      value={discordChannelInput}
+                                      onChange={(e) => setDiscordChannelInput(e.target.value)}
+                                      placeholder="e.g. 1234567890123456789"
+                                      className="w-full bg-black/50 border border-gray-600 p-2.5 rounded text-white text-sm outline-none focus:border-indigo-400 font-mono"
+                                  />
+                              </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-3">
+                              <button
+                                  disabled={discordBusy}
+                                  onClick={async () => {
+                                      setDiscordBusy(true);
+                                      setDiscordFeedback(null);
+                                      try {
+                                          const res = await fetch('/api/discord', {
+                                              method: 'POST',
+                                              headers: { 'Content-Type': 'application/json' },
+                                              body: JSON.stringify({
+                                                  action: 'save',
+                                                  enabled: discordConfig.enabled,
+                                                  botToken: discordTokenInput,
+                                                  channelId: discordChannelInput,
+                                              }),
+                                          });
+                                          const json = await res.json();
+                                          if (json.config) setDiscordConfig(json.config);
+                                          if (json.ok) setDiscordTokenInput('');
+                                          setDiscordFeedback({ ok: Boolean(json.ok), text: json.message || 'Saved.' });
+                                      } catch {
+                                          setDiscordFeedback({ ok: false, text: 'Error saving Discord settings.' });
+                                      } finally {
+                                          setDiscordBusy(false);
+                                      }
+                                  }}
+                                  className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold px-4 py-2 rounded text-sm transition-colors"
+                              >
+                                  {discordBusy ? 'Working...' : 'Save Bot Config'}
+                              </button>
+                              <button
+                                  disabled={discordBusy}
+                                  onClick={async () => {
+                                      setDiscordBusy(true);
+                                      setDiscordFeedback(null);
+                                      try {
+                                          const res = await fetch('/api/discord', {
+                                              method: 'POST',
+                                              headers: { 'Content-Type': 'application/json' },
+                                              body: JSON.stringify({
+                                                  action: 'test',
+                                                  enabled: true,
+                                                  botToken: discordTokenInput,
+                                                  channelId: discordChannelInput,
+                                              }),
+                                          });
+                                          const json = await res.json();
+                                          if (json.config) setDiscordConfig(json.config);
+                                          if (json.ok) setDiscordTokenInput('');
+                                          setDiscordFeedback({ ok: Boolean(json.ok), text: json.message || 'Test complete.' });
+                                      } catch {
+                                          setDiscordFeedback({ ok: false, text: 'Network error sending test ping.' });
+                                      } finally {
+                                          setDiscordBusy(false);
+                                      }
+                                  }}
+                                  className="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold px-4 py-2 rounded text-sm transition-colors"
+                              >
+                                  Send Test Ping 🔔
+                              </button>
+                          </div>
+
+                          {discordFeedback && (
+                              <div className={`mt-3 text-xs font-semibold px-3 py-2 rounded border ${
+                                  discordFeedback.ok
+                                      ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300'
+                                      : 'bg-red-950/70 border-red-500/50 text-red-300'
+                              }`}>
+                                  {discordFeedback.text}
+                              </div>
+                          )}
+
+                          {discordConfig.lastAlertStatus && (
+                              <div className="mt-2 text-[11px] text-gray-400">
+                                  Last Discord Alert: <span className="text-gray-300">{discordConfig.lastAlertAt ? new Date(discordConfig.lastAlertAt).toLocaleString() : '-'}</span> — <span className={discordConfig.lastAlertStatus.startsWith('OK') ? 'text-green-400' : 'text-red-400'}>{discordConfig.lastAlertStatus}</span>
+                              </div>
+                          )}
                       </div>
 
                       {/* Section 3: V2 Features Placeholder */}

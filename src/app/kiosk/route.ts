@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { GET as getDashboardJson } from '../api/dashboard/route';
 import { GET as getSetupJson } from '../api/setup/route';
+import pkg from '../../../package.json';
+
+const KIOSK_VERSION = `v${(pkg as { version?: string }).version || '1.0.0'}`;
 
 export const dynamic = 'force-dynamic';
 
@@ -371,7 +374,7 @@ function renderHudInner(data: any): string {
       </div>
       <div class="status-right">
         <span class="live-dot"></span>
-        <span>Kiosk v1.11.8 &bull; Updated ${esc(updatedNow)}</span>
+        <span>Kiosk ${esc(KIOSK_VERSION)} &bull; Updated ${esc(updatedNow)}</span>
         <span class="status-sep">|</span>
         <a href="/?full=1" class="status-link" onclick="event.stopPropagation();">Interactive HUD</a>
       </div>

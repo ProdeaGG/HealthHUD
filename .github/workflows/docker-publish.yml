@@ -39,6 +39,14 @@ jobs:
             type=raw,value=latest
             type=sha
 
+      - name: Prepare build metadata
+        id: buildinfo
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          COMMIT_MSG=$(git log -1 --pretty=%s | tr -d '\r\n')
+          echo "sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+          echo "message=$COMMIT_MSG" >> "$GITHUB_OUTPUT"
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
@@ -46,5 +54,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            BUILD_SHA=${{ steps.buildinfo.outputs.sha }}
+            BUILD_MESSAGE=${{ steps.buildinfo.outputs.message }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

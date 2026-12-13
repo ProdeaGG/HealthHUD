@@ -1,17 +1,20 @@
 #!/bin/bash
 set -e
 
-VERSION="v1.11.8"
+VERSION="v1.11.9"
 
 echo "====================================================="
 echo "  HealthHUD Installer & Updater - $VERSION"
 echo "====================================================="
 echo ""
 echo "📋 Patch Notes ($VERSION):"
-echo "  • KIOSK VITALS & CARDIO TYPOGRAPHY BOOST (/kiosk only):"
-echo "    - Scaled up Vitals steps labels, numbers, and vs-last-week delta pills."
-echo "    - Scaled up Consistency Tracker Cardio labels and counters for easier"
-echo "      at-a-glance readability on small Fire Tablet displays."
+echo "  • CUSTOM DISCORD BOT AUTO-UPDATE ALERTS:"
+echo "    - Added Global Settings -> Discord Bot Update Alerts (Bot Token, Channel ID,"
+echo "      Enable toggle, and Send Test Ping button) persisted in /data/discord-bot.json."
+echo "    - Added Next.js startup hook (src/instrumentation.ts) that automatically pings"
+echo "      your Discord channel via your custom Bot whenever Watchtower deploys a new"
+echo "      HealthHUD build (including version, commit SHA, and commit message)."
+echo "    - Updated Kiosk footer to display the live package.json version dynamically."
 echo "====================================================="
 echo ""
 
