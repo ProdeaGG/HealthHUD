@@ -371,7 +371,7 @@ function renderHudInner(data: any): string {
       </div>
       <div class="status-right">
         <span class="live-dot"></span>
-        <span>Kiosk v1.11.7 &bull; Updated ${esc(updatedNow)}</span>
+        <span>Kiosk v1.11.8 &bull; Updated ${esc(updatedNow)}</span>
         <span class="status-sep">|</span>
         <a href="/?full=1" class="status-link" onclick="event.stopPropagation();">Interactive HUD</a>
       </div>
@@ -509,16 +509,16 @@ function renderFullHtml(innerHtml: string): string {
     }
     .trend-row {
       margin-top: 2px;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.2;
     }
     .trend-pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 4px;
-      background-color: rgba(0, 0, 0, 0.42);
-      font-weight: 700;
-      font-size: 10px;
+      background-color: rgba(0, 0, 0, 0.45);
+      font-weight: 800;
+      font-size: 11.5px;
       letter-spacing: 0.3px;
       margin-right: 6px;
     }
@@ -527,7 +527,7 @@ function renderFullHtml(innerHtml: string): string {
     .trend-neutral { color: #d1d5db; }
     .trend-muted { color: rgba(255, 255, 255, 0.75); font-style: italic; }
     .avg-wt {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #fff7ed;
     }
@@ -626,36 +626,36 @@ function renderFullHtml(innerHtml: string): string {
       border-right: 1px solid rgba(154, 52, 18, 0.45);
     }
     .step-label {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-      margin-bottom: 1px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      margin-bottom: 2px;
     }
     .step-num {
-      font-size: 23px;
+      font-size: 29px;
       font-weight: 900;
-      line-height: 1.08;
+      line-height: 1.05;
       color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
     }
     .step-unit {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
-      opacity: 0.92;
+      opacity: 0.94;
       margin-left: 2px;
     }
     .step-delta {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 12.5px;
       font-weight: 800;
       line-height: 1.2;
       margin-top: 3px;
-      padding: 1px 5px;
-      border-radius: 3px;
-      background-color: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: rgba(0, 0, 0, 0.38);
       text-shadow: none;
     }
     .delta-pos { color: #86efac; }
@@ -664,12 +664,12 @@ function renderFullHtml(innerHtml: string): string {
     /* CONSISTENCY */
     .cons-top { text-align: center; padding-top: 2px; }
     .cons-line {
-      font-size: 17px;
+      font-size: 19px;
       letter-spacing: 0.5px;
       margin-top: 6px;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .cons-burn { font-weight: 800; }
+    .cons-burn { font-weight: 900; }
     .str-map {
       display: -webkit-box;
       display: -webkit-flex;
@@ -718,19 +718,19 @@ function renderFullHtml(innerHtml: string): string {
       border-right: 1px solid rgba(51, 51, 51, 0.38);
     }
     .cardio-label {
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.38);
       margin-bottom: 4px;
     }
     .cardio-num {
-      font-size: 36px;
+      font-size: 46px;
       font-weight: 900;
       line-height: 1;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     /* SLEEP */
@@ -1012,15 +1012,15 @@ function renderFullHtml(innerHtml: string): string {
       .q-title { font-size: 20px; }
       .q-title-lg { font-size: 24px; }
       .hero-weight { font-size: 48px; }
-      .spark-svg { height: 32px; }
+      .spark-svg { height: 30px; }
       .vessel-circle { width: 28px; height: 28px; }
-      .step-label { font-size: 12.5px; }
-      .step-num { font-size: 28px; }
-      .step-unit { font-size: 14px; }
-      .step-delta { font-size: 12px; padding: 2px 6px; }
-      .cons-line { font-size: 21px; margin-top: 8px; }
-      .cardio-label { font-size: 15px; }
-      .cardio-num { font-size: 46px; }
+      .step-label { font-size: 15px; }
+      .step-num { font-size: 34px; }
+      .step-unit { font-size: 16px; }
+      .step-delta { font-size: 14px; padding: 2px 7px; }
+      .cons-line { font-size: 23px; margin-top: 8px; }
+      .cardio-label { font-size: 18px; }
+      .cardio-num { font-size: 54px; }
       .sleep-hero { font-size: 48px; }
       .sleep-chart-box { height: 135px; }
       .meas-hdr-cell { font-size: 15px; }
@@ -1031,22 +1031,22 @@ function renderFullHtml(innerHtml: string): string {
 
     /* Compact Fire 7 / DPR-scaled Fire HD (<= 620px CSS height) */
     @media (max-height: 620px) {
-      .quad { padding: 6px 10px 5px 10px; }
+      .quad { padding: 5px 10px 4px 10px; }
       .q-title { font-size: 15px; }
       .q-title-lg { font-size: 18px; }
       .hero-weight { font-size: 30px; }
-      .spark-svg { height: 20px; }
-      .vessels-wrap { padding: 3px 4px 1px 4px; }
+      .spark-svg { height: 18px; }
+      .vessels-wrap { padding: 2px 4px 1px 4px; }
       .vessel-circle { width: 20px; height: 20px; }
       .vessel-day { font-size: 9.5px; }
-      .step-label { font-size: 10px; }
-      .step-num { font-size: 20px; }
-      .step-unit { font-size: 11px; }
-      .step-delta { font-size: 9.5px; padding: 1px 4px; }
-      .cons-line { font-size: 15px; margin-top: 4px; }
+      .step-label { font-size: 12px; }
+      .step-num { font-size: 25px; }
+      .step-unit { font-size: 13px; }
+      .step-delta { font-size: 11.5px; padding: 1px 5px; }
+      .cons-line { font-size: 16px; margin-top: 4px; }
       .cardio-row { padding-top: 6px; }
-      .cardio-label { font-size: 12px; }
-      .cardio-num { font-size: 32px; }
+      .cardio-label { font-size: 14px; }
+      .cardio-num { font-size: 40px; }
       .sleep-hero { font-size: 32px; }
       .sleep-chart-box { height: 82px; }
       .meas-hdr-cell { font-size: 12px; }

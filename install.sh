@@ -1,20 +1,17 @@
 #!/bin/bash
 set -e
 
-VERSION="v1.11.7"
+VERSION="v1.11.8"
 
 echo "====================================================="
 echo "  HealthHUD Installer & Updater - $VERSION"
 echo "====================================================="
 echo ""
 echo "📋 Patch Notes ($VERSION):"
-echo "  • KIOSK DISPLAY READABILITY & CENTERING (/kiosk only):"
-echo "    - Scaled up Vitals bottom steps labels, numbers, and high-contrast"
-echo "      vs-last-week delta pills for small tablet screens."
-echo "    - Scaled up Consistency Tracker bottom Cardio labels and counters."
-echo "    - Vertically & horizontally centered the Thicc Boy Measurements table"
-echo "      with larger, bolder typography and taller progress bars."
-echo "    - Added live version stamp (v1.11.7) to the Kiosk status strip."
+echo "  • KIOSK VITALS & CARDIO TYPOGRAPHY BOOST (/kiosk only):"
+echo "    - Scaled up Vitals steps labels, numbers, and vs-last-week delta pills."
+echo "    - Scaled up Consistency Tracker Cardio labels and counters for easier"
+echo "      at-a-glance readability on small Fire Tablet displays."
 echo "====================================================="
 echo ""
 
