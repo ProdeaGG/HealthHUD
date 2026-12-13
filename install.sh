@@ -1,21 +1,19 @@
 #!/bin/bash
 set -e
 
-VERSION="v1.11.5"
+VERSION="v1.11.6"
 
 echo "====================================================="
 echo "  HealthHUD Installer & Updater - $VERSION"
 echo "====================================================="
 echo ""
 echo "📋 Patch Notes ($VERSION):"
-echo "  • AMAZON FIRE TABLET & KIOSK MODE FIX (/kiosk):"
-echo "    - Added dedicated server-rendered /kiosk route built with classic CSS"
-echo "      and ES5 auto-refresh (zero Tailwind v4 oklch/@layer or Chrome 111+ JS"
-echo "      requirements) so Fire OS 5/6/7/8 tablets, Fully Kiosk Browser, and"
-echo "      older wall tablets render all 4 quadrants reliably 24/7."
-echo "    - Added automatic legacy browser detection (Chrome < 111, Safari < 16.4,"
-echo "      Firefox < 111) to redirect root / to /kiosk automatically."
-echo "    - Added dark fallback styling on the loading screen to eliminate white flashes."
+echo "  • GITHUB ACTIONS + GHCR + WATCHTOWER AUTO-UPDATES:"
+echo "    - Added .github/workflows/docker-publish.yml to automatically build and"
+echo "      publish ghcr.io/prodeagg/healthhud:latest on every push to main."
+echo "    - Updated docker-compose.yml with ghcr.io image & Watchtower enable label."
+echo "    - Updated installer to pull pre-built images from GHCR (with local build"
+echo "      fallback) so Watchtower can automatically detect and apply future updates."
 echo "====================================================="
 echo ""
 
@@ -50,9 +48,15 @@ else
 fi
 
 echo ""
-echo "Building and starting HealthHUD $VERSION containers..."
-echo "This may take 1-3 minutes..."
-sudo docker compose up -d --build
+echo "Pulling pre-built HealthHUD $VERSION image from GHCR..."
+if sudo docker compose pull; then
+    echo "Starting HealthHUD $VERSION from GHCR image (Watchtower-ready)..."
+    sudo docker compose up -d --no-build
+else
+    echo "GHCR pull unavailable (ensure package is Public on GitHub). Falling back to local build..."
+    echo "This may take 1-3 minutes..."
+    sudo docker compose up -d --build
+fi
 
 echo ""
 echo "Waiting for HealthHUD to start, then showing its startup log..."

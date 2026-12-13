@@ -2,17 +2,24 @@ version: '3.8'
 
 services:
   healthhud:
+    image: ghcr.io/prodeagg/healthhud:latest
     build:
       context: .
       dockerfile: Dockerfile
     container_name: healthhud
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     ports:
       - "3000:3000"
     environment:
       - NODE_ENV=production
       # Your local timezone, so "today" and weekly averages match your day.
       - TZ=America/New_York
+      # Optional: Paste your free Google AI Studio Gemini API key here (or set it in HealthHUD Global Settings)
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
     volumes:
       - ./data:/data
       - ./backups:/backups
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
