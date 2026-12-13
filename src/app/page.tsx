@@ -73,6 +73,9 @@ export default function Dashboard() {
     buildSha: string;
     lastAlertAt: string | null;
     lastAlertStatus: string | null;
+    botOnline?: boolean;
+    botTag?: string | null;
+    gatewayError?: string | null;
   }>({
     enabled: false,
     hasToken: false,
@@ -1046,13 +1049,24 @@ export default function Dashboard() {
 
                       {/* Section 2.8: Discord Bot Update Alerts */}
                       <div className="bg-gray-900 p-4 rounded border border-indigo-700/60 shadow-inner">
-                          <div className="flex items-center justify-between mb-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                               <h3 className="text-xl font-semibold text-indigo-300">Discord Bot Update Alerts</h3>
-                              {discordConfig.currentVersion && (
-                                  <span className="text-[11px] font-mono bg-black/50 border border-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded">
-                                      Live: {discordConfig.currentVersion}{discordConfig.buildSha ? ` (${discordConfig.buildSha})` : ''}
-                                  </span>
-                              )}
+                              <div className="flex items-center space-x-2">
+                                  {discordConfig.hasToken && (
+                                      <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${
+                                          discordConfig.botOnline
+                                              ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300'
+                                              : 'bg-gray-800 border-gray-600 text-gray-300'
+                                      }`}>
+                                          {discordConfig.botOnline ? `🟢 ${discordConfig.botTag || 'Bot'} • /version Ready` : '⚪ Bot Connecting...'}
+                                      </span>
+                                  )}
+                                  {discordConfig.currentVersion && (
+                                      <span className="text-[11px] font-mono bg-black/50 border border-indigo-500/40 text-indigo-200 px-2 py-0.5 rounded">
+                                          Live: {discordConfig.currentVersion}{discordConfig.buildSha ? ` (${discordConfig.buildSha})` : ''}
+                                      </span>
+                                  )}
+                              </div>
                           </div>
                           <p className="text-sm text-gray-400 mb-3">
                               Connect your own custom Discord Bot so your channel gets pinged automatically whenever Watchtower deploys a new HealthHUD build. Stored locally in <code className="text-indigo-200">/data/discord-bot.json</code> (never pushed to GitHub).

@@ -6,6 +6,11 @@ import {
   sendTestDiscordPing,
   writeDiscordConfig,
 } from '@/lib/discord-notifier';
+import {
+  getDiscordGatewayStatus,
+  restartDiscordGateway,
+  stopDiscordGateway,
+} from '@/lib/discord-gateway';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +18,7 @@ export async function GET() {
   try {
     const config = readDiscordConfig();
     const build = getCurrentBuildInfo();
+    const gw = getDiscordGatewayStatus();
     return NextResponse.json({
       enabled: config.enabled,
       hasToken: Boolean(config.botToken),
@@ -23,6 +29,9 @@ export async function GET() {
       lastAnnouncedVersion: config.lastAnnouncedVersion || null,
       lastAlertAt: config.lastAlertAt || null,
       lastAlertStatus: config.lastAlertStatus || null,
+      botOnline: gw.botOnline,
+      botTag: gw.botTag,
+      gatewayError: gw.gatewayError,
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
@@ -43,6 +52,7 @@ export async function POST(request: Request) {
         botToken: '',
         channelId: '',
       });
+      stopDiscordGateway();
       return NextResponse.json({ ok: true, message: 'Discord bot configuration cleared.' });
     }
 
@@ -62,10 +72,12 @@ export async function POST(request: Request) {
         lastAnnouncedVersion: existing.lastAnnouncedVersion || build.version,
       });
 
+      restartDiscordGateway();
       const updated = readDiscordConfig();
+      const gw = getDiscordGatewayStatus();
       return NextResponse.json({
         ok: true,
-        message: 'Discord bot settings saved.',
+        message: 'Discord bot settings saved. Connecting bot for /version command...',
         config: {
           enabled: updated.enabled,
           hasToken: Boolean(updated.botToken),
@@ -75,6 +87,9 @@ export async function POST(request: Request) {
           buildSha: build.buildSha,
           lastAlertAt: updated.lastAlertAt || null,
           lastAlertStatus: updated.lastAlertStatus || null,
+          botOnline: gw.botOnline,
+          botTag: gw.botTag,
+          gatewayError: gw.gatewayError,
         },
       });
     }
@@ -90,13 +105,15 @@ export async function POST(request: Request) {
         lastAnnouncedVersion: existing.lastAnnouncedVersion || build.version,
       });
 
+      restartDiscordGateway();
       const result = await sendTestDiscordPing(finalToken, incomingChannel);
       const refreshed = readDiscordConfig();
+      const gw = getDiscordGatewayStatus();
       return NextResponse.json(
         {
           ok: result.ok,
           message: result.ok
-            ? `Test alert sent to Discord (${result.version})!`
+            ? `Test alert sent to Discord (${result.version})! /version slash command is also active.`
             : result.error || 'Failed to send test ping.',
           config: {
             enabled: refreshed.enabled,
@@ -107,6 +124,9 @@ export async function POST(request: Request) {
             buildSha: build.buildSha,
             lastAlertAt: refreshed.lastAlertAt || null,
             lastAlertStatus: refreshed.lastAlertStatus || null,
+            botOnline: gw.botOnline,
+            botTag: gw.botTag,
+            gatewayError: gw.gatewayError,
           },
         },
         { status: result.ok ? 200 : 400 }

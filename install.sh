@@ -1,18 +1,19 @@
 #!/bin/bash
 set -e
 
-VERSION="v1.11.10"
+VERSION="v1.11.11"
 
 echo "====================================================="
 echo "  HealthHUD Installer & Updater - $VERSION"
 echo "====================================================="
 echo ""
 echo "📋 Patch Notes ($VERSION):"
-echo "  • TERMINAL-STYLE DISCORD PATCH NOTES:"
-echo "    - Discord auto-update alerts now include a compact ASCII banner,"
-echo "      live status/commit strip, and emoji patch note highlights."
-echo "    - Bundled structured release-notes.json directly into each build."
-echo "    - Send Test Ping now previews the live release card layout."
+echo "  • DISCORD /version SLASH COMMAND & LIVE BOT PRESENCE:"
+echo "    - Added outbound Discord Gateway listener (src/lib/discord-gateway.ts)"
+echo "      so your custom bot stays online with zero port forwarding needed."
+echo "    - Auto-registers /version slash command to reply with live version,"
+echo "      commit SHA, server uptime, last sync times, and current patch notes."
+echo "    - Added dedicated GET /api/version JSON endpoint."
 echo "====================================================="
 echo ""
 

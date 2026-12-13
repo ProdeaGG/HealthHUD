@@ -1,6 +1,6 @@
 {
   "name": "health-hud",
-  "version": "1.11.10",
+  "version": "1.11.11",
   "description": "Personal fitness & biometrics command center designed for CasaOS, Proxmox VE, and Linux home servers.",
   "private": true,
   "scripts": {
@@ -14,13 +14,15 @@
     "next": "16.3.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "recharts": "^3.10.1"
+    "recharts": "^3.10.1",
+    "ws": "^8.23.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "prisma": "^5.22.0",

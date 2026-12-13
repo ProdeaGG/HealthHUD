@@ -1,21 +1,21 @@
 {
-  "version": "v1.11.10",
-  "headline": "Terminal-Style Discord Patch Notes",
+  "version": "v1.11.11",
+  "headline": "Interactive Discord /version Slash Command",
   "highlights": [
     {
-      "icon": "🤖",
-      "title": "ASCII Update Cards",
-      "detail": "Discord deploy pings now render compact terminal-style banners & status bars"
+      "icon": "💬",
+      "title": "/version Slash Command",
+      "detail": "Type /version in Discord anytime to check live version, uptime, sync times & patch notes"
     },
     {
-      "icon": "📋",
-      "title": "Rich Patch Notes",
-      "detail": "Emoji bullet highlights & release summaries bundled into every build"
+      "icon": "🟢",
+      "title": "Live Bot Presence",
+      "detail": "Your custom bot stays online via outbound Discord Gateway (zero port forwarding needed)"
     },
     {
-      "icon": "🔔",
-      "title": "Live Format Preview",
-      "detail": "Send Test Ping now previews the exact release card layout in Discord"
+      "icon": "🔌",
+      "title": "Dedicated /api/version",
+      "detail": "Clean JSON endpoint for checking server version, commit SHA, and uptime"
     }
   ]
 }

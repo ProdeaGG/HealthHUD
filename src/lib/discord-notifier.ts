@@ -160,7 +160,7 @@ async function postDiscordEmbed(
   }
 }
 
-function buildAsciiBox(text: string): string {
+export function buildAsciiBox(text: string): string {
   const clean = text.trim();
   const minInner = 34;
   const innerWidth = Math.max(minInner, clean.length + 2);
@@ -173,10 +173,11 @@ function buildAsciiBox(text: string): string {
   return `\`\`\`text\n${top}\n${mid}\n${bot}\n\`\`\``;
 }
 
-function buildTerminalPatchDescription(opts: {
+export function buildTerminalPatchDescription(opts: {
   bannerText: string;
   build: BuildInfo;
   isTest?: boolean;
+  extraStatusLine?: string;
 }): string {
   const notes = releaseNotesData as ReleaseNotes;
   const highlights = Array.isArray(notes?.highlights) ? notes.highlights.slice(0, 5) : [];
@@ -194,8 +195,11 @@ function buildTerminalPatchDescription(opts: {
     buildAsciiBox(opts.bannerText),
     `⚡ **${headline}**`,
     statusParts.join('  •  '),
-    '`────────────────────────────────────`',
   ];
+  if (opts.extraStatusLine) {
+    lines.push(opts.extraStatusLine);
+  }
+  lines.push('`────────────────────────────────────`');
 
   if (highlights.length > 0) {
     lines.push('📋 **Patch Notes**');
